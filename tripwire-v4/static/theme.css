@@ -90,3 +90,9 @@
 :root[data-theme="dark"] .virtual-card, :root[data-theme="dark"] .virtual-card.state-legit { background: #3346d6; }
 :root[data-theme="dark"] .virtual-card.state-fraud { background: #4a4f58; }
 :root[data-theme="dark"] .virtual-card { box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5); }
+
+/* Fix Tripwire (XGBoost) card color in Dark Mode */
+:root[data-theme="dark"] .lp-v.good {
+    color: var(--success);
+    border-top-color: var(--success);
+}
