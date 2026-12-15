@@ -268,6 +268,8 @@ const PCA_HIGH = 2.2;   // same cut-off as the deviation bars
 const PCA_CLIP = 8;
 const pcaCanvas = document.getElementById("pcaCanvas");
 
+window.addEventListener("themechange", () => { if (typeof drawPcaWaveform === "function") drawPcaWaveform(); });
+
 function pcaValue(i) {
     return parseFloat(document.getElementById(`V${i}`).value) || 0;
 }
@@ -285,13 +287,14 @@ function drawPcaWaveform() {
     const midY = h / 2;
     const slot = w / 28;
 
-    ctx.fillStyle = "rgba(21, 24, 29, 0.25)";
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    ctx.fillStyle = dark ? "rgba(228, 231, 235, 0.3)" : "rgba(21, 24, 29, 0.25)";
     ctx.fillRect(0, midY - 0.5, w, 1);
 
     for (let i = 1; i <= 28; i++) {
         const v = pcaValue(i);
         const len = Math.max(1.5, (Math.min(PCA_CLIP, Math.abs(v)) / PCA_CLIP) * (midY - 2));
-        ctx.fillStyle = Math.abs(v) > PCA_HIGH ? "#c23312" : "#11714b";
+        ctx.fillStyle = Math.abs(v) > PCA_HIGH ? (dark ? "#ff7a59" : "#c23312") : (dark ? "#4fc79b" : "#11714b");
         ctx.fillRect((i - 1) * slot + slot * 0.18, v >= 0 ? midY - len : midY, slot * 0.64, len);
     }
 }
