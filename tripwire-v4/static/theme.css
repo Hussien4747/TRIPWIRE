@@ -1,0 +1,92 @@
+/* Theme: toggle + dark palette. Loaded last. Light stays the default look. */
+
+/* ---- the wire switch ---- */
+.theme-toggle { position: relative; flex-shrink: 0; width: 58px; height: 30px; padding: 0; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--bg-surface); cursor: pointer; color: var(--text-secondary); transition: border-color 0.15s; }
+.theme-toggle:hover { border-color: var(--border-strong); }
+.theme-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { position: absolute; top: 8px; width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity 0.2s; }
+.theme-toggle .t-sun { left: 8px; }
+.theme-toggle .t-moon { right: 8px; opacity: 0.45; }
+.theme-toggle[aria-checked="true"] .t-sun { opacity: 0.45; }
+.theme-toggle[aria-checked="true"] .t-moon { opacity: 1; }
+/* the wire runs through the middle of the track */
+.theme-toggle .t-wire { position: absolute; left: 4px; right: 4px; top: 50%; height: 0; border-top: 1px dashed var(--text-muted); opacity: 0.7; }
+/* the knob is a tiny payment card */
+.theme-toggle .t-card { position: absolute; top: 5px; left: 5px; width: 24px; height: 18px; border-radius: 3px; background: #2438c7; box-shadow: 0 2px 4px rgba(21, 24, 29, 0.25); transition: transform 0.28s steps(7), background 0.2s; }
+.theme-toggle .t-card::before { content: ""; position: absolute; left: 4px; top: 5px; width: 6px; height: 5px; border-radius: 1px; background: #e8c766; }
+.theme-toggle[aria-checked="true"] .t-card { transform: translateX(24px); background: #4a4f58; }
+/* when the card crosses, the wire trips for a moment */
+.theme-toggle.tripped .t-wire { animation: twTrip 0.5s 1; }
+@keyframes twTrip { 30% { border-top-color: #c23312; border-top-style: solid; opacity: 1; } 100% { opacity: 0.7; } }
+@media (prefers-reduced-motion: reduce) { .theme-toggle .t-card { transition: none; } .theme-toggle.tripped .t-wire { animation: none; } }
+
+/* ---- dark: a bank counter after hours. Soft ink, no pure black or white ---- */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg-base: #14171c; --bg-surface: #1b1f26; --bg-elevated: #232831;
+    --border-subtle: #323944; --border-strong: #b4bcc6;
+    --text-primary: #e4e7eb; --text-secondary: #b0b8c2; --text-muted: #909aa5;
+    --accent: #8d9bff; --accent-light: #8d9bff;
+    --success: #4fc79b; --danger: #ff7a59;
+    --paper: #e9e4d7;      /* the slip stays warm paper, dimmer than white */
+    --ink: #15181d;
+}
+:root[data-theme="dark"] body { background: var(--bg-base); color: var(--text-primary); }
+:root[data-theme="dark"] body::before { opacity: 0.55; }
+
+/* surfaces that were hard-coded white */
+:root[data-theme="dark"] .navbar,
+:root[data-theme="dark"] .navbar:hover,
+:root[data-theme="dark"] .chip-btn:hover,
+:root[data-theme="dark"] .waveform-box, :root[data-theme="dark"] .paste-box,
+:root[data-theme="dark"] .accordion, :root[data-theme="dark"] .dropzone,
+:root[data-theme="dark"] .mono-tag, :root[data-theme="dark"] .table-header, :root[data-theme="dark"] th,
+:root[data-theme="dark"] .batch-sort, :root[data-theme="dark"] .table-controls select,
+:root[data-theme="dark"] .table-controls select::picker(select),
+:root[data-theme="dark"] .attack-steps button,
+:root[data-theme="dark"] .queue button, :root[data-theme="dark"] .phone-actions button,
+:root[data-theme="dark"] .cost-grid div, :root[data-theme="dark"] .pipeline li,
+:root[data-theme="dark"] .models tr.picked, :root[data-theme="dark"] .matrix div,
+:root[data-theme="dark"] .lp-stats, :root[data-theme="dark"] .lp-v,
+:root[data-theme="dark"] .lp-decisions div, :root[data-theme="dark"] .lp-config,
+:root[data-theme="dark"] .lp-btn:hover { background: var(--bg-elevated); color: var(--text-primary); }
+:root[data-theme="dark"] .mono-input, :root[data-theme="dark"] .input-group input,
+:root[data-theme="dark"] .stepper button, :root[data-theme="dark"] .tw-wire span,
+:root[data-theme="dark"] .drop-icon { background: var(--bg-surface); color: var(--text-primary); }
+:root[data-theme="dark"] input[type="range"] { background: #3a424d; }
+:root[data-theme="dark"] input[type="range"]::-webkit-slider-thumb { border-color: var(--bg-elevated); }
+:root[data-theme="dark"] .lp-v { color: var(--danger); }
+:root[data-theme="dark"] .lp-stats { border-top-color: var(--text-primary); }
+
+/* things that were dark ink with white text now flip: light ink with dark text */
+:root[data-theme="dark"] .segment-indicator,
+:root[data-theme="dark"] .btn-primary, :root[data-theme="dark"] .btn-primary:hover,
+:root[data-theme="dark"] .nav-link.active, :root[data-theme="dark"] .lp-btn.primary,
+:root[data-theme="dark"] .vector-mark, :root[data-theme="dark"] .brand:hover .vector-mark { background: var(--text-primary); border-color: var(--text-primary); color: var(--ink); }
+:root[data-theme="dark"] .segment-btn.active { color: var(--ink); }
+:root[data-theme="dark"] .vector-mark svg, :root[data-theme="dark"] .vector-mark * { stroke: var(--ink); }
+:root[data-theme="dark"] body.threat-active .vector-mark { border-color: var(--danger); }
+:root[data-theme="dark"] .swipe-btn:hover { color: var(--ink); }
+:root[data-theme="dark"] .fx-dot-tag { background: var(--text-primary); color: var(--ink); }
+:root[data-theme="dark"] .fx-dot-tag.bad { background: var(--danger); color: var(--ink); }
+:root[data-theme="dark"] .scan-tag { color: var(--ink); }
+:root[data-theme="dark"] .lp-try-card { background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-primary); }
+:root[data-theme="dark"] .lp-try-card:hover { background: #2b313b; }
+
+/* top bar, phone: already dark, just separate them from the page */
+:root[data-theme="dark"] .network-ticker, :root[data-theme="dark"] .ticker-label { background: #0f1216; }
+:root[data-theme="dark"] .ticker-track::before { background: linear-gradient(90deg, #0f1216, transparent); }
+:root[data-theme="dark"] .phone { background: #0f1216; border: 1px solid var(--border-subtle); }
+
+/* the slip stays paper, with its own ink, so the receipt reads like paper on a dark counter */
+:root[data-theme="dark"] .result-panel {
+    --text-primary: var(--ink); --text-secondary: #454d56; --text-muted: #5d6670;
+    --border-subtle: #c3cacf; --success: #11714b; --danger: #c23312; --bg-elevated: var(--paper); --bg-surface: var(--paper);
+    background: var(--paper); color: var(--ink); filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.5));
+}
+:root[data-theme="dark"] .result-panel::after {
+    background: linear-gradient(135deg, var(--paper) 25%, transparent 25%) -6px 0 / 12px 12px, linear-gradient(225deg, var(--paper) 25%, transparent 25%) -6px 0 / 12px 12px;
+}
+:root[data-theme="dark"] .virtual-card, :root[data-theme="dark"] .virtual-card.state-legit { background: #3346d6; }
+:root[data-theme="dark"] .virtual-card.state-fraud { background: #4a4f58; }
+:root[data-theme="dark"] .virtual-card { box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5); }
